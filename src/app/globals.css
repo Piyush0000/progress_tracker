@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #e5e5e5;
+  --accent: #22c55e;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+  }
+}
+
+@layer components {
+  .terminal-card {
+    @apply bg-terminal-secondary border border-terminal-border rounded-lg p-6 hover:border-terminal-green transition-colors;
+  }
+  
+  .terminal-input {
+    @apply bg-terminal-dark border border-terminal-border rounded px-3 py-2 focus:border-terminal-green focus:outline-none focus:ring-1 focus:ring-terminal-green text-terminal-green font-mono transition-all;
+  }
+
+  .terminal-button {
+    @apply bg-terminal-green text-terminal-dark font-bold px-4 py-2 rounded hover:bg-opacity-90 transition-all active:scale-95 disabled:opacity-50;
+  }
+
+  .terminal-button-outline {
+    @apply border border-terminal-green text-terminal-green font-bold px-4 py-2 rounded hover:bg-terminal-green hover:text-terminal-dark transition-all active:scale-95;
+  }
+}
+
+/* Custom scrollbar for terminal look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-terminal-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-terminal-border rounded hover:bg-terminal-muted;
+}
